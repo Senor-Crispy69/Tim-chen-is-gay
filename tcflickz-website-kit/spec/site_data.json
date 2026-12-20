@@ -1,0 +1,188 @@
+{
+  "brand": {
+    "name": "tcflickz",
+    "owner": "Tim Chen",
+    "school": "Conestoga High School (Junior)",
+    "location": "Greater Philadelphia Area (Delaware County / King of Prussia, PA)",
+    "bio": "I am a current junior at Conestoga High School. I mainly shoot sports photography, but I love to work in other fields like portraits, landscape, city, as well as videography. I currently offer my services in the Delaware County / King of Prussia area. To learn more about my services and pricing, feel free to reach out and get in touch with me!",
+    "contact_headline": "let\u2019s begin your story together",
+    "contact_intro": "My name is Tim Chen, and I am a current student at Conestoga High School. If you have any questions or inquiries, please don't hesitate to contact me by completing the form below.",
+    "logo_path": "assets/brand/tcflickz_profile_logo.png",
+    "copyright": "\u00a9 2026 tcflickz"
+  },
+  "metrics": [
+    {
+      "label": "Total Views",
+      "value": "2M+",
+      "detail": "Across all platforms"
+    },
+    {
+      "label": "Total Likes",
+      "value": "400k+",
+      "detail": "Across all platforms"
+    },
+    {
+      "label": "Followers",
+      "value": "6k+",
+      "detail": "Across all platforms"
+    },
+    {
+      "label": "Preset Revenue",
+      "value": "$10k+",
+      "detail": "Adobe Lightroom Presets"
+    },
+    {
+      "label": "National Award",
+      "value": "4th Place",
+      "detail": "FBLA 2025 Digital Video Production"
+    },
+    {
+      "label": "Experience",
+      "value": "2 yrs 5 mos",
+      "detail": "Aug 2024 \u2013 Present"
+    }
+  ],
+  "socials": {
+    "portfolio_pixieset": "https://tcflickzz.mypixieset.com/",
+    "instagram": "https://www.instagram.com/tcflickz",
+    "instagram_handle": "@TCFLICKZ",
+    "tiktok": "https://www.tiktok.com/@tcflickz",
+    "tiktok_handle": "@tcflickz"
+  },
+  "services": [
+    "Sports Photography & Videography",
+    "Portraits & Headshots",
+    "Landscape & City Photography",
+    "Documentary & PSA Film Production",
+    "Adobe Lightroom Presets (Digital Assets)"
+  ],
+  "skills": [
+    "DaVinci Resolve",
+    "Adobe Premiere Pro",
+    "Adobe Lightroom",
+    "Color Grading",
+    "Composition & Masking",
+    "Cinematography",
+    "Marketing",
+    "Social Media"
+  ],
+  "experience": [
+    {
+      "role": "Photographer & Videographer",
+      "organization": "tcflickz",
+      "type": "Freelance",
+      "period": "Aug 2024 - Present",
+      "duration": "2 yrs 5 mos",
+      "description": "Offer photography and videography services to the Greater Philadelphia area. Topics of service include sports, portraits, headshots, landscape, city, etc. Sell digital assets (Adobe Lightroom Presets) and generated +10k in revenue.",
+      "skills": [
+        "DaVinci Resolve",
+        "Adobe Premiere Pro",
+        "Adobe Lightroom",
+        "Photography"
+      ]
+    },
+    {
+      "role": "Content Creator",
+      "organization": "tcflickz",
+      "type": "Self-employed",
+      "period": "Aug 2024 - Present",
+      "duration": "2 yrs 5 mos",
+      "description": "Insights: +2 million views, +400k likes, +6k followers across all platforms. Create content regarding photography, Adobe Lightroom, color grading, composition, masking advice, as well as cinematic work.",
+      "skills": [
+        "Marketing",
+        "Social Media"
+      ]
+    },
+    {
+      "role": "Film Production",
+      "organization": "tcflickz",
+      "type": "Production",
+      "period": "Mar 2025 - Present",
+      "duration": "1 yr 10 mos",
+      "description": "Coordinated, produced, and filmed multiple documentaries and PSAs.",
+      "projects": [
+        {
+          "title": "The Importance of Tourism",
+          "event": "FBLA 2025 Digital Video Production",
+          "award": "4th Place Nationals"
+        },
+        {
+          "title": "Prevent Alzheimer's: It's In Your Hands",
+          "event": "HOSA 2025 PSA Film",
+          "award": null
+        },
+        {
+          "title": "Suicide Prevention PSA",
+          "event": "PSA Film",
+          "award": null
+        },
+        {
+          "title": "Media Bias & Bipartisanship Documentary",
+          "event": "Documentary",
+          "award": null
+        }
+      ],
+      "skills": [
+        "Cinematography"
+      ]
+    },
+    {
+      "role": "Philadelphia Catholic League Sports Network Photographer",
+      "organization": "Philadelphia Catholic League Sports Network (PCLSN)",
+      "type": "Part-time",
+      "period": "Dec 2025 - Present",
+      "duration": "1 yr 1 mo",
+      "description": "The PCLSN delivers high-quality, faith-centered coverage of the Philadelphia Catholic League while empowering students with meaningful opportunities to grow as journalists and storytellers.",
+      "skills": [
+        "Sports Photography",
+        "Sports Journalism"
+      ]
+    },
+    {
+      "role": "Member",
+      "organization": "National Photographers Press Association",
+      "type": "Membership",
+      "period": "Mar 2026 - Present",
+      "duration": "10 mos",
+      "description": "Press photography association member.",
+      "skills": [
+        "Photojournalism"
+      ]
+    }
+  ],
+  "assets_summary": {
+    "total_images": 101,
+    "portrait_count": 96,
+    "landscape_count": 5,
+    "manifest_path": "scraped_site/image_manifest.json",
+    "landscape_images": [
+      "assets/gallery/002_IMG_3252.JPG",
+      "assets/gallery/017_AI0A0560.jpeg",
+      "assets/gallery/037_IMG_3244.JPG",
+      "assets/gallery/091_AI0A3592.jpg",
+      "assets/gallery/098_2024-08-2214.16.23.JPG"
+    ],
+    "portrait_images_sample": [
+      "assets/brand/tcflickz_profile_logo.png",
+      "assets/gallery/003_AI0A3398.jpg",
+      "assets/gallery/004_IMG_6269.jpeg",
+      "assets/gallery/005_IMG_3286.jpg",
+      "assets/gallery/006_IMG_5502.jpg",
+      "assets/gallery/007_IMG_3248.JPG",
+      "assets/gallery/008_IMG_3431.jpg",
+      "assets/gallery/009_IMG_3261.JPG",
+      "assets/gallery/010_IMG_0481.jpg",
+      "assets/gallery/011_IMG_0672.jpeg",
+      "assets/gallery/012_IMG_1823.jpg",
+      "assets/gallery/013_IMG_1947.jpg",
+      "assets/gallery/014_AI0A6155copy2.JPG",
+      "assets/gallery/015_AI0A3204.jpg",
+      "assets/gallery/016_IMG_3349.jpeg",
+      "assets/contact/contact_018_D08F0A63-E209-4FB4-AC91-9237288314B4.jpeg",
+      "assets/gallery/019_IMG_6315.jpeg",
+      "assets/gallery/020_IMG_2533.jpg",
+      "assets/gallery/021_IMG_77212.JPG",
+      "assets/gallery/022_IMG_3323.jpg"
+    ]
+  }
+}
