@@ -41,7 +41,7 @@ export function ProgressiveBlurImage({
 
   return (
     <div
-      className={`relative overflow-hidden bg-[#101014] ${className}`}
+      className={`relative overflow-hidden bg-[var(--bg-elevated)] ${className}`}
       style={{ aspectRatio: String(ratio), ...style }}
     >
       {/* Pre-blurred LQIP layer */}

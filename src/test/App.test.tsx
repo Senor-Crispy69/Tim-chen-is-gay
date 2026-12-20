@@ -1,11 +1,13 @@
 import { describe, expect, it, vi, beforeEach } from 'vitest';
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import App from '@/App';
 import { ALL_PORTFOLIO_FRAMES } from '@/data/siteData';
 
-describe('tcflickz photo-packed exhibition portfolio', () => {
+describe('tcflickz dual-mode photo exhibition portfolio', () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    window.history.replaceState({}, '', '/');
+    document.documentElement.dataset.theme = 'dark';
     window.matchMedia = vi.fn().mockImplementation((query: string) => ({
       matches: false,
       media: query,
@@ -18,7 +20,29 @@ describe('tcflickz photo-packed exhibition portfolio', () => {
     }));
   });
 
+  it('opens with the 50/50 Dark & Light split chooser reading "Choose your viewing experience"', async () => {
+    render(<App />);
+    expect(screen.getByText(/Choose your viewing experience/i)).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Choose Dark viewing experience/i })).toBeInTheDocument();
+    const lightBtn = screen.getByRole('button', { name: /Choose Light viewing experience/i });
+    expect(lightBtn).toBeInTheDocument();
+
+    fireEvent.click(lightBtn);
+    expect(document.documentElement.dataset.theme).toBe('light');
+
+    const logos = screen.getAllByAltText('tcflickz TC monogram logo');
+    expect(logos.some((img) => img.className.includes('brightness-0'))).toBe(true);
+
+    // Header theme toggle flips cleanly back to dark mode
+    const toggleBtn = screen.getByRole('button', { name: /Switch to dark mode/i });
+    fireEvent.click(toggleBtn);
+    await waitFor(() => {
+      expect(document.documentElement.dataset.theme).toBe('dark');
+    });
+  });
+
   it('renders the transparent TC monogram logo across navbar, hero, closing wall, and footer', () => {
+    window.history.replaceState({}, '', '/?theme=dark');
     render(<App />);
     const logos = screen.getAllByAltText('tcflickz TC monogram logo');
     expect(logos.length).toBeGreaterThanOrEqual(4);
@@ -28,6 +52,7 @@ describe('tcflickz photo-packed exhibition portfolio', () => {
   });
 
   it('renders clickable @TCFLICKZ Instagram and @tcflickz TikTok links', () => {
+    window.history.replaceState({}, '', '/?theme=dark');
     render(<App />);
     const igLinks = screen.getAllByRole('link', { name: /Instagram.*@TCFLICKZ/i });
     const ttLinks = screen.getAllByRole('link', { name: /TikTok.*@tcflickz/i });
@@ -44,6 +69,7 @@ describe('tcflickz photo-packed exhibition portfolio', () => {
   });
 
   it('displays credential tokens, all 4 film titles, and all 5 role names without text boxes', () => {
+    window.history.replaceState({}, '', '/?theme=dark');
     render(<App />);
     for (const token of [/2M\+/i, /400k\+/i, /6k\+/i, /\$10k\+/i, /4th Place/i, /2 yrs 5 mos/i]) {
       expect(screen.getAllByText(token).length).toBeGreaterThanOrEqual(1);
@@ -70,6 +96,7 @@ describe('tcflickz photo-packed exhibition portfolio', () => {
   });
 
   it('packs all 100 portfolio frames directly in the contact sheet and restores scroll on lightbox close', () => {
+    window.history.replaceState({}, '', '/?theme=dark');
     expect(ALL_PORTFOLIO_FRAMES).toHaveLength(100);
     render(<App />);
 
@@ -90,8 +117,10 @@ describe('tcflickz photo-packed exhibition portfolio', () => {
   });
 
   it('has zero conversion forms, inputs, or booking CTAs and is densely packed with photos', () => {
+    window.history.replaceState({}, '', '/?theme=light');
     const { container } = render(<App />);
 
+    expect(document.documentElement.dataset.theme).toBe('light');
     expect(container.querySelectorAll('form, input, textarea').length).toBe(0);
     expect(screen.queryByRole('button', { name: /^Book$/i })).not.toBeInTheDocument();
     expect(screen.queryByRole('button', { name: /Start a Shoot Brief/i })).not.toBeInTheDocument();
@@ -100,6 +129,7 @@ describe('tcflickz photo-packed exhibition portfolio', () => {
   });
 
   it('renders cleanly when prefers-reduced-motion is enabled', () => {
+    window.history.replaceState({}, '', '/?theme=dark');
     window.matchMedia = vi.fn().mockImplementation((query: string) => ({
       matches: query.includes('prefers-reduced-motion'),
       media: query,

@@ -4,6 +4,8 @@ import { ALL_PORTFOLIO_FRAMES } from '@/data/siteData';
 import type { MediaAsset } from '@/types/site';
 import { SmoothScrollProvider } from '@/motion/SmoothScrollProvider';
 import { BlurTransitionSection } from '@/motion/BlurTransitionSection';
+import { ThemeProvider } from '@/theme/ThemeProvider';
+import { ExperienceChooserGate } from '@/components/gate/ExperienceChooserGate';
 import { FloatingHeader } from '@/components/layout/FloatingHeader';
 import { Footer } from '@/components/layout/Footer';
 import { HeroCollageSection } from '@/components/sections/HeroCollageSection';
@@ -28,8 +30,9 @@ function PortfolioContent() {
   }, []);
 
   return (
-    <div className="relative min-h-screen max-w-[100vw] overflow-x-clip bg-[#050505] text-[#f5f2eb]">
+    <div className="relative min-h-screen max-w-[100vw] overflow-x-clip bg-[var(--bg-void)] text-[var(--ink-primary)] transition-colors duration-300">
       <div className="film-grain-overlay" aria-hidden="true" />
+      <ExperienceChooserGate />
       <FloatingHeader />
 
       <main>
@@ -75,7 +78,9 @@ function PortfolioContent() {
 export default function App() {
   return (
     <SmoothScrollProvider>
-      <PortfolioContent />
+      <ThemeProvider>
+        <PortfolioContent />
+      </ThemeProvider>
     </SmoothScrollProvider>
   );
 }

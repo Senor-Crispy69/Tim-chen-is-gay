@@ -133,7 +133,7 @@ export function HeroCollageSection({ onSelectFrame }: HeroCollageSectionProps) {
       id="top"
       ref={sectionRef}
       aria-label="Hero photo collage exhibition"
-      className="contact-sheet-grid relative flex min-h-screen flex-col justify-between overflow-x-clip bg-[#050505] pt-20 sm:pt-24"
+      className="contact-sheet-grid relative flex min-h-screen flex-col justify-between overflow-x-clip bg-[var(--bg-void)] pt-20 transition-colors duration-300 sm:pt-24"
     >
       {/* Desktop 12-print wall-to-wall collage mosaic */}
       <div
@@ -164,7 +164,7 @@ export function HeroCollageSection({ onSelectFrame }: HeroCollageSectionProps) {
                   aspectRatioOverride={p.ratio}
                   className="w-full rounded-[2px]"
                 />
-                <span className="mt-1 block whitespace-nowrap font-mono-tech text-[8px] tracking-[0.14em] text-[#a1a6b3]">
+                <span className="mt-1 block whitespace-nowrap font-mono-tech text-[8px] tracking-[0.14em] text-[var(--ink-muted)]">
                   {asset.frameCode}
                 </span>
               </button>
@@ -173,14 +173,11 @@ export function HeroCollageSection({ onSelectFrame }: HeroCollageSectionProps) {
         })}
       </div>
 
-      {/* Soft dark radial backdrop behind floating centerpiece mark (no border box) */}
+      {/* Soft radial backdrop behind floating centerpiece mark (no border box) */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 z-10"
-        style={{
-          background:
-            'radial-gradient(circle at 50% 44%, rgba(5,5,5,0.88) 0%, rgba(5,5,5,0.68) 28%, rgba(5,5,5,0.12) 62%, rgba(5,5,5,0.52) 100%)',
-        }}
+        style={{ background: 'var(--hero-vignette)' }}
       />
 
       {/* Minimal unboxed centerpiece emblem + handles */}
@@ -190,10 +187,13 @@ export function HeroCollageSection({ onSelectFrame }: HeroCollageSectionProps) {
       >
         <BrandLogo variant="hero" className="mb-1" />
 
-        <h1 className="font-display text-[clamp(2.15rem,9vw,5.4rem)] font-extrabold uppercase leading-[0.94] tracking-[-0.03em] text-[#f5f2eb] drop-shadow-[0_12px_40px_rgba(0,0,0,0.95)]">
+        <h1
+          className="font-display text-[clamp(2.15rem,9vw,5.4rem)] font-extrabold uppercase leading-[0.94] tracking-[-0.03em] text-[var(--ink-primary)]"
+          style={{ textShadow: 'var(--hero-title-shadow)' }}
+        >
           tcflickz
         </h1>
-        <p className="font-serif-editorial mt-1.5 text-xl italic tracking-wide text-[#e8a838] sm:text-2xl">
+        <p className="font-serif-editorial mt-1.5 text-xl italic tracking-wide text-[var(--accent-amber)] sm:text-2xl">
           {BRAND_DATA.owner} — Philadelphia Visual Archive
         </p>
 
@@ -227,7 +227,7 @@ export function HeroCollageSection({ onSelectFrame }: HeroCollageSectionProps) {
       </div>
 
       {/* Full-bleed bottom velocity-reactive 35mm filmstrip */}
-      <div className="relative z-20 border-t border-[#f5f2eb]/10 bg-[#07070b]/92 py-2.5">
+      <div className="relative z-20 border-t border-[var(--border-hairline)] bg-[var(--bg-strip)] py-2.5 transition-colors duration-300">
         <div className="mask-rail-horizontal overflow-hidden">
           <div ref={stripTrackRef} className="flex w-max items-center gap-2.5 pr-2.5">
             {[...HERO_FILMSTRIP_FRAMES, ...HERO_FILMSTRIP_FRAMES].map((asset, idx) => (
@@ -235,7 +235,7 @@ export function HeroCollageSection({ onSelectFrame }: HeroCollageSectionProps) {
                 key={`${asset.slug}-${idx}`}
                 type="button"
                 onClick={() => onSelectFrame(asset)}
-                className="group flex w-32 shrink-0 flex-col rounded-[2px] border border-[#f5f2eb]/10 bg-[#0e0e14] p-1 pb-1.5 text-left transition-colors hover:border-[#e8a838]/60 sm:w-40"
+                className="group flex w-32 shrink-0 flex-col rounded-[2px] border border-[var(--border-hairline)] bg-[var(--bg-paper)] p-1 pb-1.5 text-left transition-colors hover:border-[var(--accent-amber)] sm:w-40"
                 aria-label={`Open ${asset.frameCode} in lightbox`}
               >
                 <ProgressiveBlurImage
@@ -244,7 +244,7 @@ export function HeroCollageSection({ onSelectFrame }: HeroCollageSectionProps) {
                   aspectRatioOverride={1.45}
                   className="w-full rounded-[1px]"
                 />
-                <span className="mt-1 font-mono-tech text-[8px] tracking-[0.14em] text-[#8a8f9d]">
+                <span className="mt-1 font-mono-tech text-[8px] tracking-[0.14em] text-[var(--ink-muted)]">
                   {asset.frameCode}
                 </span>
               </button>

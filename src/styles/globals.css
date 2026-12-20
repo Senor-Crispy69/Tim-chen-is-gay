@@ -1,20 +1,121 @@
 @import "tailwindcss";
 
-:root {
+:root,
+html[data-theme="dark"] {
   --bg-void: #050505;
-  --bg-paper: #0d0d11;
-  --bg-elevated: #14141a;
+  --bg-alt: #07070b;
+  --bg-paper: #0d0d12;
+  --bg-elevated: #14141c;
+  --bg-glass: rgba(7, 7, 10, 0.8);
+  --bg-strip: rgba(7, 7, 11, 0.92);
   --ink-primary: #f5f2eb;
-  --ink-muted: #a1a6b3;
+  --ink-secondary: #d2d5df;
+  --ink-muted: #9ca0ab;
   --ink-subtle: #6e7380;
-  --border-hairline: rgba(245, 242, 235, 0.11);
-  --border-strong: rgba(245, 242, 235, 0.22);
+  --border-hairline: rgba(245, 242, 235, 0.12);
+  --border-strong: rgba(245, 242, 235, 0.24);
   --accent-amber: #e8a838;
+  --accent-amber-soft: rgba(232, 168, 56, 0.15);
   --accent-crimson: #e11d48;
+  --dot-color: rgba(245, 242, 235, 0.08);
+  --print-border: rgba(245, 242, 235, 0.14);
+  --print-shadow: 0 22px 54px rgba(0, 0, 0, 0.72);
+  --print-hover-shadow: 0 32px 72px rgba(0, 0, 0, 0.9), 0 0 32px rgba(232, 168, 56, 0.14);
+  --tape-bg: rgba(245, 236, 214, 0.16);
+  --tape-border: rgba(255, 255, 255, 0.16);
+  --hero-vignette: radial-gradient(
+    circle at 50% 44%,
+    rgba(5, 5, 5, 0.88) 0%,
+    rgba(5, 5, 5, 0.68) 28%,
+    rgba(5, 5, 5, 0.12) 62%,
+    rgba(5, 5, 5, 0.52) 100%
+  );
+  --closing-vignette: radial-gradient(
+    circle,
+    rgba(5, 5, 5, 0.92) 0%,
+    rgba(5, 5, 5, 0.74) 55%,
+    rgba(5, 5, 5, 0) 100%
+  );
+  --veil-top-bg: linear-gradient(
+    to bottom,
+    rgba(5, 5, 5, 0.88) 0%,
+    rgba(5, 5, 5, 0.32) 55%,
+    rgba(5, 5, 5, 0) 100%
+  );
+  --veil-bottom-bg: linear-gradient(
+    to top,
+    rgba(5, 5, 5, 0.9) 0%,
+    rgba(5, 5, 5, 0.34) 55%,
+    rgba(5, 5, 5, 0) 100%
+  );
+  --hero-title-shadow: 0 12px 40px rgba(0, 0, 0, 0.95);
+  --grain-opacity: 0.032;
+  --aura-glow: radial-gradient(
+    circle,
+    rgba(232, 168, 56, 0.28) 0%,
+    rgba(245, 242, 235, 0.08) 42%,
+    transparent 70%
+  );
   --font-display: 'Syne', sans-serif;
   --font-serif: 'Instrument Serif', serif;
   --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+html[data-theme="light"] {
+  --bg-void: #f5f1e8;
+  --bg-alt: #ece6d9;
+  --bg-paper: #ffffff;
+  --bg-elevated: #e6dfd1;
+  --bg-glass: rgba(248, 245, 238, 0.84);
+  --bg-strip: rgba(236, 230, 217, 0.94);
+  --ink-primary: #121216;
+  --ink-secondary: #2c2f38;
+  --ink-muted: #5c606e;
+  --ink-subtle: #7c808f;
+  --border-hairline: rgba(18, 18, 22, 0.12);
+  --border-strong: rgba(18, 18, 22, 0.24);
+  --accent-amber: #b06708;
+  --accent-amber-soft: rgba(176, 103, 8, 0.12);
+  --dot-color: rgba(18, 18, 22, 0.085);
+  --print-border: rgba(18, 18, 22, 0.1);
+  --print-shadow: 0 16px 38px rgba(28, 22, 14, 0.13), 0 2px 6px rgba(28, 22, 14, 0.06);
+  --print-hover-shadow: 0 26px 56px rgba(28, 22, 14, 0.22), 0 0 24px rgba(176, 103, 8, 0.12);
+  --tape-bg: rgba(225, 208, 173, 0.62);
+  --tape-border: rgba(160, 140, 104, 0.25);
+  --hero-vignette: radial-gradient(
+    circle at 50% 44%,
+    rgba(245, 241, 232, 0.95) 0%,
+    rgba(245, 241, 232, 0.8) 30%,
+    rgba(245, 241, 232, 0.14) 64%,
+    rgba(245, 241, 232, 0.52) 100%
+  );
+  --closing-vignette: radial-gradient(
+    circle,
+    rgba(245, 241, 232, 0.96) 0%,
+    rgba(245, 241, 232, 0.82) 56%,
+    rgba(245, 241, 232, 0) 100%
+  );
+  --veil-top-bg: linear-gradient(
+    to bottom,
+    rgba(245, 241, 232, 0.9) 0%,
+    rgba(245, 241, 232, 0.34) 55%,
+    rgba(245, 241, 232, 0) 100%
+  );
+  --veil-bottom-bg: linear-gradient(
+    to top,
+    rgba(245, 241, 232, 0.92) 0%,
+    rgba(245, 241, 232, 0.36) 55%,
+    rgba(245, 241, 232, 0) 100%
+  );
+  --hero-title-shadow: 0 8px 30px rgba(245, 241, 232, 0.9);
+  --grain-opacity: 0.024;
+  --aura-glow: radial-gradient(
+    circle,
+    rgba(176, 103, 8, 0.18) 0%,
+    rgba(18, 18, 22, 0.04) 45%,
+    transparent 70%
+  );
 }
 
 html {
@@ -22,6 +123,7 @@ html {
   color: var(--ink-primary);
   font-family: var(--font-sans);
   overflow-x: clip;
+  transition: background-color 300ms ease, color 300ms ease;
 }
 
 body {
@@ -29,6 +131,7 @@ body {
   color: var(--ink-primary);
   overflow-x: clip;
   margin: 0;
+  transition: background-color 300ms ease, color 300ms ease;
 }
 
 .font-display {
@@ -49,25 +152,26 @@ body {
   inset: 0;
   pointer-events: none;
   z-index: 60;
-  opacity: 0.032;
+  opacity: var(--grain-opacity);
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   background-repeat: repeat;
 }
 
-/* Darkroom contact-sheet dot grid background */
+/* Darkroom / gallery contact-sheet dot grid background */
 .contact-sheet-grid {
-  background-image: radial-gradient(rgba(245, 242, 235, 0.08) 1px, transparent 1px);
+  background-image: radial-gradient(var(--dot-color) 1px, transparent 1px);
   background-size: 28px 28px;
 }
 
 /* Archival collage print card with compositor-only hover shadow elevation */
 .collage-print {
   position: relative;
-  background: #0d0d12;
+  background: var(--bg-paper);
   padding: 6px 6px 26px 6px;
-  border: 1px solid rgba(245, 242, 235, 0.14);
-  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.72);
+  border: 1px solid var(--print-border);
+  box-shadow: var(--print-shadow);
   border-radius: 3px;
+  transition: background-color 280ms ease, border-color 280ms ease;
 }
 
 .collage-print::after {
@@ -75,8 +179,8 @@ body {
   position: absolute;
   inset: -1px;
   border-radius: inherit;
-  border: 1px solid rgba(232, 168, 56, 0.45);
-  box-shadow: 0 32px 72px rgba(0, 0, 0, 0.9), 0 0 32px rgba(232, 168, 56, 0.14);
+  border: 1px solid var(--accent-amber);
+  box-shadow: var(--print-hover-shadow);
   opacity: 0;
   pointer-events: none;
   transition: opacity 280ms cubic-bezier(0.22, 1, 0.36, 1);
@@ -91,10 +195,10 @@ body {
 .masking-tape {
   position: absolute;
   height: 18px;
-  background: rgba(245, 236, 214, 0.16);
-  border-top: 1px solid rgba(255, 255, 255, 0.18);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+  background: var(--tape-bg);
+  border-top: 1px solid var(--tape-border);
+  border-bottom: 1px solid var(--tape-border);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
   pointer-events: none;
   z-index: 4;
 }
@@ -143,12 +247,7 @@ body {
   height: 140px;
   pointer-events: none;
   z-index: 20;
-  background: linear-gradient(
-    to bottom,
-    rgba(5, 5, 5, 0.88) 0%,
-    rgba(5, 5, 5, 0.32) 55%,
-    rgba(5, 5, 5, 0) 100%
-  );
+  background: var(--veil-top-bg);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   -webkit-mask-image: linear-gradient(to bottom, black 0%, black 42%, transparent 100%);
@@ -163,12 +262,7 @@ body {
   height: 140px;
   pointer-events: none;
   z-index: 20;
-  background: linear-gradient(
-    to top,
-    rgba(5, 5, 5, 0.9) 0%,
-    rgba(5, 5, 5, 0.34) 55%,
-    rgba(5, 5, 5, 0) 100%
-  );
+  background: var(--veil-bottom-bg);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   -webkit-mask-image: linear-gradient(to top, black 0%, black 42%, transparent 100%);
@@ -191,13 +285,8 @@ body {
   position: absolute;
   inset: -26px;
   border-radius: 9999px;
-  background: radial-gradient(
-    circle,
-    rgba(232, 168, 56, 0.28) 0%,
-    rgba(245, 242, 235, 0.08) 42%,
-    transparent 70%
-  );
-  opacity: 0.7;
+  background: var(--aura-glow);
+  opacity: 0.72;
   pointer-events: none;
   transition: opacity 400ms cubic-bezier(0.22, 1, 0.36, 1);
 }

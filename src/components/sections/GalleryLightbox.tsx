@@ -70,7 +70,7 @@ export function GalleryLightbox({
       role="dialog"
       aria-modal="true"
       aria-label={`Lightbox view of ${asset.frameCode}`}
-      className="fixed inset-0 z-[80] flex items-center justify-center bg-[#040406]/92 p-3 backdrop-blur-2xl sm:p-6"
+      className="fixed inset-0 z-[80] flex items-center justify-center bg-[var(--bg-void)]/92 p-3 backdrop-blur-2xl sm:p-6"
       onClick={onClose}
       onTouchStart={(e) => {
         const touch = e.touches[0];
@@ -87,16 +87,16 @@ export function GalleryLightbox({
       }}
     >
       <div
-        className="relative flex max-h-[94vh] w-full max-w-5xl flex-col overflow-hidden rounded-lg border border-[#f5f2eb]/14 bg-[#08080c] shadow-[0_32px_100px_rgba(0,0,0,0.92)]"
+        className="relative flex max-h-[94vh] w-full max-w-5xl flex-col overflow-hidden rounded-lg border border-[var(--border-strong)] bg-[var(--bg-paper)] shadow-[0_32px_100px_rgba(0,0,0,0.45)]"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center justify-between border-b border-[#f5f2eb]/10 px-4 py-2.5 sm:px-5">
+        <div className="flex items-center justify-between border-b border-[var(--border-hairline)] px-4 py-2.5 sm:px-5">
           <div className="flex items-center gap-3 font-mono-tech text-[11px] tracking-[0.16em]">
-            <span className="text-[#e8a838]">{asset.frameCode}</span>
-            <span className="text-[#a1a6b3]">
+            <span className="text-[var(--accent-amber)]">{asset.frameCode}</span>
+            <span className="text-[var(--ink-secondary)]">
               {currentIdx >= 0 ? `${currentIdx + 1} / ${allFrames.length}` : 'MASTER'}
             </span>
-            <span className="hidden text-[#6e7380] sm:inline">
+            <span className="hidden text-[var(--ink-muted)] sm:inline">
               {asset.width}×{asset.height}px • {asset.orientation.toUpperCase()}
             </span>
           </div>
@@ -104,18 +104,18 @@ export function GalleryLightbox({
             type="button"
             onClick={onClose}
             aria-label="Close lightbox"
-            className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#f5f2eb]/15 text-[#f5f2eb] transition-colors hover:border-[#e8a838]/60 hover:text-[#e8a838]"
+            className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[var(--border-strong)] text-[var(--ink-primary)] transition-colors hover:border-[var(--accent-amber)] hover:text-[var(--accent-amber)]"
           >
             <X className="h-4 w-4" />
           </button>
         </div>
 
-        <div className="relative flex min-h-0 flex-1 items-center justify-center bg-[#040406] p-3 sm:p-5">
+        <div className="relative flex min-h-0 flex-1 items-center justify-center bg-[var(--bg-alt)] p-3 sm:p-5">
           <button
             type="button"
             onClick={goPrev}
             aria-label="Previous frame"
-            className="absolute left-2 top-1/2 z-20 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-[#f5f2eb]/18 bg-[#0b0b10]/85 text-[#f5f2eb] backdrop-blur-md transition-colors hover:border-[#e8a838]/60 hover:text-[#e8a838] sm:left-4"
+            className="absolute left-2 top-1/2 z-20 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-[var(--border-strong)] bg-[var(--bg-paper)]/88 text-[var(--ink-primary)] backdrop-blur-md transition-colors hover:border-[var(--accent-amber)] hover:text-[var(--accent-amber)] sm:left-4"
           >
             <ChevronLeft className="h-5 w-5" />
           </button>
@@ -142,13 +142,13 @@ export function GalleryLightbox({
             type="button"
             onClick={goNext}
             aria-label="Next frame"
-            className="absolute right-2 top-1/2 z-20 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-[#f5f2eb]/18 bg-[#0b0b10]/85 text-[#f5f2eb] backdrop-blur-md transition-colors hover:border-[#e8a838]/60 hover:text-[#e8a838] sm:right-4"
+            className="absolute right-2 top-1/2 z-20 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-[var(--border-strong)] bg-[var(--bg-paper)]/88 text-[var(--ink-primary)] backdrop-blur-md transition-colors hover:border-[var(--accent-amber)] hover:text-[var(--accent-amber)] sm:right-4"
           >
             <ChevronRight className="h-5 w-5" />
           </button>
         </div>
 
-        <div className="flex items-center justify-between border-t border-[#f5f2eb]/10 px-4 py-2 font-mono-tech text-[10px] uppercase tracking-[0.18em] text-[#8e93a2] sm:px-5">
+        <div className="flex items-center justify-between border-t border-[var(--border-hairline)] px-4 py-2 font-mono-tech text-[10px] uppercase tracking-[0.18em] text-[var(--ink-muted)] sm:px-5">
           <span>← / → navigate • swipe • Esc</span>
           <span>tcflickz // master 1800w</span>
         </div>

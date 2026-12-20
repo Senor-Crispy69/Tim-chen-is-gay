@@ -52,7 +52,7 @@ export function SocialPill({ platform, compact = false, className = '' }: Social
       target="_blank"
       rel="noopener noreferrer"
       aria-label={`Follow Tim Chen on ${label} (${handle})`}
-      className={`group inline-flex items-center gap-2 rounded-full border border-[#f5f2eb]/15 bg-[#0f0f14]/80 font-mono-tech text-xs tracking-wide text-[#f5f2eb] transition-colors duration-200 hover:border-[#e8a838]/60 hover:bg-[#17171f] hover:text-[#e8a838] ${
+      className={`group inline-flex items-center gap-2 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-paper)]/85 font-mono-tech text-xs tracking-wide text-[var(--ink-primary)] transition-colors duration-200 hover:border-[var(--accent-amber)] hover:text-[var(--accent-amber)] ${
         compact ? 'px-2.5 py-1.5 text-[11px]' : 'px-4 py-2'
       } ${className}`}
     >

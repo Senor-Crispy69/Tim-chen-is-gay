@@ -63,7 +63,7 @@ export function MetricsTicker({ onSelectFrame }: MetricsTickerProps) {
     <section
       ref={wrapperRef}
       aria-label="Film edge credentials ribbon"
-      className="relative flex items-center border-b border-[#f5f2eb]/10 bg-[#050508] py-2.5"
+      className="relative flex items-center border-b border-[var(--border-hairline)] bg-[var(--bg-alt)] py-2.5 transition-colors duration-300"
     >
       <div className="mask-rail-horizontal flex-1 overflow-hidden">
         <div ref={trackRef} className="flex w-max items-center gap-5 pr-5">
@@ -72,7 +72,7 @@ export function MetricsTicker({ onSelectFrame }: MetricsTickerProps) {
               <button
                 type="button"
                 onClick={() => onSelectFrame(item.thumb)}
-                className="block h-11 w-16 shrink-0 overflow-hidden rounded-[2px] border border-[#f5f2eb]/15 transition-opacity hover:opacity-85"
+                className="block h-11 w-16 shrink-0 overflow-hidden rounded-[2px] border border-[var(--border-hairline)] transition-opacity hover:opacity-85"
                 aria-label={`Inspect ${item.thumb.frameCode}`}
               >
                 <img
@@ -83,10 +83,10 @@ export function MetricsTicker({ onSelectFrame }: MetricsTickerProps) {
                   className="h-full w-full object-cover"
                 />
               </button>
-              <span className="font-mono-tech whitespace-nowrap text-xs uppercase tracking-[0.18em] text-[#e8e4da]">
+              <span className="font-mono-tech whitespace-nowrap text-xs uppercase tracking-[0.18em] text-[var(--ink-primary)]">
                 {item.label}
               </span>
-              <span className="text-[#e8a838]" aria-hidden="true">
+              <span className="text-[var(--accent-amber)]" aria-hidden="true">
                 ✦
               </span>
             </div>
@@ -99,7 +99,7 @@ export function MetricsTicker({ onSelectFrame }: MetricsTickerProps) {
         onClick={() => setPaused((p) => !p)}
         aria-label={paused ? 'Resume marquee ticker' : 'Pause marquee ticker'}
         aria-pressed={paused}
-        className="mr-3 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#f5f2eb]/15 bg-[#0d0d13] text-[#c4c8d4] transition-colors hover:border-[#e8a838]/60 hover:text-[#e8a838]"
+        className="mr-3 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[var(--border-hairline)] bg-[var(--bg-paper)] text-[var(--ink-muted)] transition-colors hover:border-[var(--accent-amber)] hover:text-[var(--accent-amber)]"
       >
         {paused ? <Play className="h-3.5 w-3.5" /> : <Pause className="h-3.5 w-3.5" />}
       </button>

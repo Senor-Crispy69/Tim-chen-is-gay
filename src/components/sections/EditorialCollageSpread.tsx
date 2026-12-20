@@ -61,10 +61,10 @@ export function EditorialCollageSpread({ onSelectFrame }: EditorialCollageSpread
   }, [reducedMotion]);
 
   return (
-    <div id="collage" className="contact-sheet-grid relative bg-[#060609] py-12 sm:py-16">
+    <div id="collage" className="contact-sheet-grid relative bg-[var(--bg-alt)] py-12 transition-colors duration-300 sm:py-16">
       <div className="mx-auto max-w-[1560px] px-3 sm:px-5">
-        <div className="mb-8 flex items-center justify-between font-mono-tech text-[10px] uppercase tracking-[0.22em] text-[#9ca0ab]">
-          <span className="text-[#e8a838]">01 // Zine Collage — {FEATURED_SPREAD_FRAMES.length} Prints</span>
+        <div className="mb-8 flex items-center justify-between font-mono-tech text-[10px] uppercase tracking-[0.22em] text-[var(--ink-muted)]">
+          <span className="text-[var(--accent-amber)]">01 // Zine Collage — {FEATURED_SPREAD_FRAMES.length} Prints</span>
           <span>Sports • Street • Portrait • Cinema</span>
         </div>
 
@@ -103,7 +103,7 @@ export function EditorialCollageSpread({ onSelectFrame }: EditorialCollageSpread
                     aspectRatioOverride={st.ratio}
                     className="w-full rounded-[2px]"
                   />
-                  <span className="mt-1.5 block font-mono-tech text-[8px] tracking-[0.14em] text-[#8e93a2]">
+                  <span className="mt-1.5 block font-mono-tech text-[8px] tracking-[0.14em] text-[var(--ink-muted)]">
                     {asset.frameCode}
                   </span>
                 </button>

@@ -23,10 +23,10 @@ export function PresetsSpotlight() {
   if (!activeSample) return null;
 
   return (
-    <div id="presets" className="contact-sheet-grid relative bg-[#07070c] py-14 sm:py-20">
+    <div id="presets" className="contact-sheet-grid relative bg-[var(--bg-alt)] py-14 transition-colors duration-300 sm:py-20">
       <div className="mx-auto max-w-[1500px] px-3 sm:px-6">
         <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
-          <p className="font-mono-tech text-[10px] uppercase tracking-[0.22em] text-[#e8a838]">
+          <p className="font-mono-tech text-[10px] uppercase tracking-[0.22em] text-[var(--accent-amber)]">
             04 // Lightroom Color Grade • $10k+ Presets
           </p>
           <div className="flex items-center gap-2">
@@ -66,7 +66,7 @@ export function PresetsSpotlight() {
                   if (e.key === 'ArrowLeft') setSplitPct((p) => Math.max(4, p - 4));
                   if (e.key === 'ArrowRight') setSplitPct((p) => Math.min(96, p + 4));
                 }}
-                className="relative aspect-[16/10] w-full cursor-ew-resize select-none overflow-hidden rounded-[2px] bg-[#0a0a0f] touch-none"
+                className="relative aspect-[16/10] w-full cursor-ew-resize select-none overflow-hidden rounded-[2px] bg-[var(--bg-elevated)] touch-none"
               >
                 <img
                   src={sampleAsset.fullSrc}
@@ -109,9 +109,9 @@ export function PresetsSpotlight() {
                 </div>
               </div>
 
-              <div className="mt-2 flex items-center justify-between px-0.5 font-mono-tech text-[9px] tracking-[0.14em] text-[#9ca0ab]">
+              <div className="mt-2 flex items-center justify-between px-0.5 font-mono-tech text-[9px] tracking-[0.14em] text-[var(--ink-muted)]">
                 <span>{sampleAsset.frameCode} // {activeSample.name.toUpperCase()}</span>
-                <span className="text-[#e8a838]">DRAG ↔</span>
+                <span className="text-[var(--accent-amber)]">DRAG ↔</span>
               </div>
             </div>
           </div>
@@ -127,11 +127,11 @@ export function PresetsSpotlight() {
                   type="button"
                   onClick={() => setSelectedId(sample.id)}
                   className={`collage-print !p-1 !pb-2 text-left transition-transform duration-200 hover:z-20 hover:scale-[1.03] ${
-                    active ? 'ring-1 ring-[#e8a838]' : 'opacity-80 hover:opacity-100'
+                    active ? 'ring-2 ring-[var(--accent-amber)]' : 'opacity-82 hover:opacity-100'
                   } ${idx % 2 === 0 ? '-rotate-1' : 'rotate-1'}`}
                   aria-label={`Preview ${sample.name} preset`}
                 >
-                  <div className="aspect-[4/3] w-full overflow-hidden rounded-[2px] bg-[#101014]">
+                  <div className="aspect-[4/3] w-full overflow-hidden rounded-[2px] bg-[var(--bg-elevated)]">
                     <img
                       src={asset.railSrc}
                       alt={sample.name}
@@ -143,7 +143,7 @@ export function PresetsSpotlight() {
                   </div>
                   <span
                     className={`mt-1.5 block truncate font-mono-tech text-[8px] uppercase tracking-[0.12em] ${
-                      active ? 'text-[#e8a838]' : 'text-[#a1a6b3]'
+                      active ? 'text-[var(--accent-amber)]' : 'text-[var(--ink-muted)]'
                     }`}
                   >
                     {sample.name}

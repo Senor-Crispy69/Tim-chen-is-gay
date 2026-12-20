@@ -97,11 +97,11 @@ export function InfiniteGallerySection({ onSelectFrame }: InfiniteGallerySection
   }, [filter]);
 
   return (
-    <div id="gallery" className="relative bg-[#050507] py-10 sm:py-14">
+    <div id="gallery" className="relative bg-[var(--bg-void)] py-10 transition-colors duration-300 sm:py-14">
       {/* Stage A: Edge-to-edge 4-column opposing kinetic photo wall */}
       <div ref={wallRef} className="mx-auto max-w-[1600px] px-2 sm:px-4">
-        <div className="mb-4 flex items-center justify-between px-1 font-mono-tech text-[10px] uppercase tracking-[0.22em] text-[#9ca0ab]">
-          <span className="text-[#e8a838]">02 // Kinetic Photo Stream</span>
+        <div className="mb-4 flex items-center justify-between px-1 font-mono-tech text-[10px] uppercase tracking-[0.22em] text-[var(--ink-muted)]">
+          <span className="text-[var(--accent-amber)]">02 // Kinetic Photo Stream</span>
           <span>44 Active Loop Frames</span>
         </div>
 
@@ -170,8 +170,8 @@ export function InfiniteGallerySection({ onSelectFrame }: InfiniteGallerySection
 
       {/* Stage B: Complete 100-frame Contact Sheet Mosaic (directly in flow — zero tab click needed) */}
       <div className="mx-auto mt-14 max-w-[1600px] px-2 sm:px-4">
-        <div className="mb-4 flex flex-wrap items-center justify-between gap-3 border-t border-[#f5f2eb]/10 px-1 pt-5">
-          <p className="font-mono-tech text-[10px] uppercase tracking-[0.22em] text-[#e8a838]">
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border-hairline)] px-1 pt-5">
+          <p className="font-mono-tech text-[10px] uppercase tracking-[0.22em] text-[var(--accent-amber)]">
             Contact Sheet // {filteredFrames.length} Frames
           </p>
           <div className="flex flex-wrap gap-1.5">
@@ -188,8 +188,8 @@ export function InfiniteGallerySection({ onSelectFrame }: InfiniteGallerySection
                 onClick={() => setFilter(item.key)}
                 className={`rounded-full border px-3 py-1 font-mono-tech text-[10px] uppercase tracking-wider transition-colors ${
                   filter === item.key
-                    ? 'border-[#e8a838] bg-[#e8a838]/15 text-[#e8a838]'
-                    : 'border-[#f5f2eb]/12 text-[#a1a6b3] hover:text-[#f5f2eb]'
+                    ? 'border-[var(--accent-amber)] bg-[var(--accent-amber-soft)] text-[var(--accent-amber)]'
+                    : 'border-[var(--border-hairline)] text-[var(--ink-muted)] hover:text-[var(--ink-primary)]'
                 }`}
               >
                 {item.label}
@@ -213,7 +213,7 @@ export function InfiniteGallerySection({ onSelectFrame }: InfiniteGallerySection
                 aspectRatioOverride={asset.orientation === 'landscape' ? 1.42 : 0.76}
                 className="w-full rounded-[2px]"
               />
-              <span className="mt-1.5 block font-mono-tech text-[8px] tracking-[0.14em] text-[#8e93a2] transition-colors group-hover:text-[#e8a838]">
+              <span className="mt-1.5 block font-mono-tech text-[8px] tracking-[0.14em] text-[var(--ink-muted)] transition-colors group-hover:text-[var(--accent-amber)]">
                 {asset.frameCode}
               </span>
             </button>

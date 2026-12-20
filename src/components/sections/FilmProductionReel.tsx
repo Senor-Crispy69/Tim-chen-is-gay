@@ -55,10 +55,10 @@ export function FilmProductionReel({ onSelectFrame }: FilmProductionReelProps) {
     <div
       id="films"
       ref={containerRef}
-      className="contact-sheet-grid relative bg-[#060609] py-16 lg:flex lg:min-h-screen lg:flex-col lg:justify-center lg:overflow-hidden lg:py-12"
+      className="contact-sheet-grid relative bg-[var(--bg-alt)] py-16 transition-colors duration-300 lg:flex lg:min-h-screen lg:flex-col lg:justify-center lg:overflow-hidden lg:py-12"
     >
-      <div className="mx-auto mb-8 flex w-full max-w-[1560px] items-center justify-between px-3 font-mono-tech text-[10px] uppercase tracking-[0.22em] text-[#9ca0ab] sm:px-5">
-        <span className="text-[#e8a838]">03 // Film Stills &amp; Documentaries</span>
+      <div className="mx-auto mb-8 flex w-full max-w-[1560px] items-center justify-between px-3 font-mono-tech text-[10px] uppercase tracking-[0.22em] text-[var(--ink-muted)] sm:px-5">
+        <span className="text-[var(--accent-amber)]">03 // Film Stills &amp; Documentaries</span>
         <span>4 Productions • 12 Stills</span>
       </div>
 
@@ -134,18 +134,18 @@ export function FilmProductionReel({ onSelectFrame }: FilmProductionReelProps) {
                 </button>
 
                 {film.award && (
-                  <div className="absolute right-2 top-0 z-30 inline-flex rotate-2 items-center gap-1.5 rounded-full border border-[#e8a838]/60 bg-[#140f05]/95 px-3 py-1 font-mono-tech text-[10px] font-semibold uppercase tracking-wider text-[#f6c468]">
+                  <div className="absolute right-2 top-0 z-30 inline-flex rotate-2 items-center gap-1.5 rounded-full border border-[var(--accent-amber)] bg-[var(--bg-paper)]/95 px-3 py-1 font-mono-tech text-[10px] font-semibold uppercase tracking-wider text-[var(--accent-amber)] shadow-md">
                     <Award className="h-3 w-3" />
                     <span>{film.award}</span>
                   </div>
                 )}
               </div>
 
-              <figcaption className="mt-2 border-t border-[#f5f2eb]/12 pt-3">
-                <p className="font-mono-tech text-[10px] uppercase tracking-[0.2em] text-[#e8a838]">
+              <figcaption className="mt-2 border-t border-[var(--border-hairline)] pt-3">
+                <p className="font-mono-tech text-[10px] uppercase tracking-[0.2em] text-[var(--accent-amber)]">
                   {film.sceneCode} • {film.event}
                 </p>
-                <h3 className="font-serif-editorial mt-1 text-2xl italic text-[#f5f2eb] sm:text-3xl">
+                <h3 className="font-serif-editorial mt-1 text-2xl italic text-[var(--ink-primary)] sm:text-3xl">
                   “{film.title}”
                 </h3>
               </figcaption>
