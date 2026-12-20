@@ -6,4 +6,5 @@ test-results
 playwright-report
 public/media
 src/data/mediaManifest.generated.ts
+tsconfig.tsbuildinfo
 *.local

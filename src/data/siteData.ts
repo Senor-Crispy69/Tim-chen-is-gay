@@ -118,6 +118,8 @@ export const CLOSING_COLLAGE_FRAMES: readonly MediaAsset[] = [
   18, 91, 2, 23, 75, 82, 88, 92, 100,
 ].map(getAssetByIndex);
 
+// NOTE: coverIndex / secondaryIndex / tertiaryIndex below are temporary placeholder
+// pairings from the general scraped gallery until actual film stills are provided.
 export const FILM_PROJECTS: readonly FilmProject[] = [
   {
     id: 'fbla-tourism',

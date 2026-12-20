@@ -57,9 +57,9 @@ export function FilmProductionReel({ onSelectFrame }: FilmProductionReelProps) {
       ref={containerRef}
       className="contact-sheet-grid relative bg-[var(--bg-alt)] py-16 transition-colors duration-300 lg:flex lg:min-h-screen lg:flex-col lg:justify-center lg:overflow-hidden lg:py-12"
     >
-      <div className="mx-auto mb-8 flex w-full max-w-[1560px] items-center justify-between px-3 font-mono-tech text-[10px] uppercase tracking-[0.22em] text-[var(--ink-muted)] sm:px-5">
+      <div className="mx-auto mb-8 flex w-full max-w-[1560px] flex-wrap items-center justify-between gap-2 px-3 font-mono-tech text-[10px] uppercase tracking-[0.22em] text-[var(--ink-muted)] sm:px-5">
         <span className="text-[var(--accent-amber)]">03 // Film Stills &amp; Documentaries</span>
-        <span>4 Productions • 12 Stills</span>
+        <span>4 Productions • Temporary Stills (Placeholder Pairings)</span>
       </div>
 
       {/* Box-free 3-photo overlapping cinema-still clusters */}
