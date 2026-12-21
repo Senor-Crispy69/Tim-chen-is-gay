@@ -12,6 +12,12 @@ export default defineConfig({
     },
   },
   build: {
+  server: {
+    allowedHosts: ['.vercel.run'],
+  },
+  preview: {
+    allowedHosts: ['.vercel.run'],
+  },
     target: 'es2022',
     cssCodeSplit: true,
     rollupOptions: {
