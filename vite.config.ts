@@ -11,13 +11,13 @@ export default defineConfig({
       '@': path.resolve(__dirname, './src'),
     },
   },
-  build: {
   server: {
     allowedHosts: ['.vercel.run'],
   },
   preview: {
     allowedHosts: ['.vercel.run'],
   },
+  build: {
     target: 'es2022',
     cssCodeSplit: true,
     rollupOptions: {
